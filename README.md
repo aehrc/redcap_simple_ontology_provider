@@ -13,7 +13,7 @@ For a terser, automatically generated commit-by-commit version record, see [CHAN
 ## Requirements
 
 - PHP 8.0.0 or later
-- REDCap 8.8.1 or later, on External Module framework version 16 or later
+- REDCap 15.0.9 or later (the first LTS with External Module framework version 16; on the standard track, 14.6.4)
 
 Dr Daniel Hinostroza from Hospital de Especialidades Carlos Andrade Marín very kindly wrote a Spanish
 translation for this module, you can find the readme here: [Documentación en español](?prefix=simple_ontology_provider&page=README.es.md)

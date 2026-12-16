@@ -14,7 +14,7 @@ Para un registro más breve, generado automáticamente commit por commit, ver [C
 ## Requisitos
 
 - PHP 8.0.0 o posterior
-- REDCap 8.8.1 o posterior, en el framework de Módulos Externos versión 16 o posterior
+- REDCap 15.0.9 o posterior (la primera versión LTS con el framework de Módulos Externos versión 16; en la rama estándar, 14.6.4)
 
 La licencia de este módulo se encuentra bajo el Acuerdo de Licencia de Código Abierto de CSIRO (una variación de la licencia BSD/MIT).
 
