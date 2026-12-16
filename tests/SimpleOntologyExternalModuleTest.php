@@ -41,6 +41,24 @@ final class SimpleOntologyExternalModuleTest extends TestCase
         ], $overrides);
     }
 
+    // --- registration with OntologyManager ---
+
+    public function testCreatingTheModuleRegistersNothing(): void
+    {
+        $this->assertSame([], \OntologyManager::getOntologyManager()->providers);
+    }
+
+    public function testEveryPageHookRegistersTheProviderOnce(): void
+    {
+        $this->module->redcap_every_page_before_render(1);
+        $this->module->redcap_every_page_before_render(1);
+
+        $this->assertSame(
+            [$this->module->getServicePrefix() => $this->module],
+            \OntologyManager::getOntologyManager()->providers
+        );
+    }
+
     // --- getLabelForValue() ---
     // Regression coverage for GitHub issue #11: array_key_exists($value, $values)
     // checked numeric array indices, not codes, so the lookup never matched and
