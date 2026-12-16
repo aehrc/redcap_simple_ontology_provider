@@ -56,16 +56,17 @@ class SimpleOntologyExternalModule extends AbstractExternalModule implements \On
     /** Set once this request has checked for the legacy site row - see migrateLegacySystemPending(). */
     private $legacySystemPendingChecked = false;
 
-    public function __construct()
-    {
-        parent::__construct();
-        // register with OntologyManager
-        $manager = \OntologyManager::getOntologyManager();
-        $manager->addProvider($this);
-    }
-
+    /**
+     * Makes this module's ontologies available to REDCap. Done here rather than in a constructor,
+     * which REDCap's module security scan rejects: REDCap calls this hook on every page of a project
+     * the module is enabled in, including the three that use ontology providers (the Online
+     * Designer, its field editor, and the auto-suggest lookup behind data entry and surveys, which
+     * is AJAX and fires no other hook). OntologyManager keys providers by service prefix, so a
+     * second call changes nothing.
+     */
     public function redcap_every_page_before_render($project_id)
     {
+        \OntologyManager::getOntologyManager()->addProvider($this);
     }
 
     public function validateSettings($settings)
